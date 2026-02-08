@@ -11,17 +11,29 @@
   --color-accent-foreground: var(--accent-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  
+  --font-inter: var(--font-inter);
+
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
 
   @keyframes accordion-down {
-    from { height: 0; }
-    to { height: var(--radix-accordion-content-height); }
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
   }
+
   @keyframes accordion-up {
-    from { height: var(--radix-accordion-content-height); }
-    to { height: 0; }
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
   }
 }
 
@@ -30,15 +42,15 @@
   --background: #050505;
   /* Soft White for text on dark bg */
   --foreground: #ededed;
-  
+
   /* Harvest Gold */
   --primary: #D4AF37;
   --primary-foreground: #000000;
-  
+
   /* Muted / Secondary */
   --muted: #1a1a1a;
   --muted-foreground: #a1a1aa;
-  
+
   /* Accent / Highlights */
   --accent: #1e1e1e;
   --accent-foreground: #ededed;
@@ -59,13 +71,16 @@ body {
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--background);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--muted);
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
 }

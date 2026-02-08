@@ -14,11 +14,11 @@ export function Section({ children, className, id }: SectionProps) {
     return (
         <motion.section
             id={id}
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, amount: 0.3 }} // Trigger when 30% visible
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className={cn("py-20 px-6 max-w-7xl mx-auto", className)}
+            className={cn("py-20 px-6 max-w-7xl mx-auto relative z-10", className)}
         >
             {children}
         </motion.section>

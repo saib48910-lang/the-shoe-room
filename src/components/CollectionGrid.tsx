@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { MessageCircle } from "lucide-react";
+import { ProductCard } from "./product/ProductCard";
 
 // Mapped Real Inventory
 const PRODUCTS = [
@@ -81,62 +80,11 @@ const PRODUCTS = [
 ];
 
 export function CollectionGrid() {
-    const handleWhatsAppEnquiry = (productName: string, productPrice: string) => {
-        const message = `Hello, I am interested in the *${productName}* priced at *${productPrice}*. Is it available at your Tirupati store?`;
-        // Using the specific number provided: +91 8466865874
-        const url = `https://wa.me/918466865874?text=${encodeURIComponent(message)}`;
-
-        console.log(`WhatsApp enquiry initiated for ${productName}`);
-        window.open(url, "_blank");
-    };
-
     return (
         // Responsive Grid: 2 columns on mobile, 3 on desktop, 4 on large screens
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
-            {PRODUCTS.map((product) => (
-                <motion.div
-                    key={product.id}
-                    className="group relative cursor-pointer overflow-hidden rounded-lg bg-black/50"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                    viewport={{ once: true }}
-                >
-                    {/* Image Container with Fixed Aspect Ratio 4:5 */}
-                    <div className="relative aspect-[4/5] w-full overflow-hidden border-2 border-transparent transition-colors duration-300 group-hover:border-[#D4AF37]">
-                        <motion.div
-                            className="h-full w-full"
-                            whileHover={{ scale: 1.05 }}
-                            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                        >
-                            <Image
-                                src={product.image}
-                                alt={product.name}
-                                fill
-                                className="object-cover object-center"
-                                sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-                                priority={product.id <= 4}
-                            />
-                        </motion.div>
-
-                        {/* Overlay & Quick View - Harvest Gold Overlay */}
-                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[#D4AF37]/10 z-10 click-through-none">
-                            <button
-                                onClick={() => handleWhatsAppEnquiry(product.name, product.price)}
-                                className="flex items-center gap-2 px-4 md:px-6 py-2 bg-[#25D366] backdrop-blur-md border border-white/20 rounded-full text-white font-medium hover:bg-[#128C7E] transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300 shadow-xl text-xs md:text-sm animate-pulse hover:animate-none"
-                            >
-                                <MessageCircle size={16} />
-                                <span>Enquire</span>
-                            </button>
-                        </div>
-
-                        {/* Product Info Slide-up */}
-                        <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 bg-gradient-to-t from-black via-black/80 to-transparent transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 delay-100 z-20 pointer-events-none">
-                            <h3 className="text-sm md:text-lg font-bold text-white mb-1 tracking-wide truncate">{product.name}</h3>
-                            <p className="text-[#D4AF37] font-medium text-xs md:text-base">{product.price}</p>
-                        </div>
-                    </div>
-                </motion.div>
+            {PRODUCTS.map((product, index) => (
+                <ProductCard key={product.id} product={product} index={index} />
             ))}
         </div>
     );
