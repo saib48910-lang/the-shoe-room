@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { CheckCircle, Truck, Package, ArrowRight } from "lucide-react";
-import { Navbar } from "@/components/Navbar";
+import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/Footer";
 import { useEffect } from "react";
 

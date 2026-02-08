@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { FilterSidebar } from "@/components/collection/FilterSidebar";
 import { ProductGrid } from "@/components/collection/ProductGrid";
-import { Navbar } from "@/components/Navbar";
+import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/Footer";
 import { Search } from "lucide-react";
 import { useState } from "react";

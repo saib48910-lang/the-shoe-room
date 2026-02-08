@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 import Link from "next/link";
 import { X, Menu } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -16,7 +16,7 @@ export function MobileMenu() {
         }
     }, [isOpen]);
 
-    const menuVariants = {
+    const menuVariants: Variants = {
         closed: { x: "100%" },
         open: {
             x: 0,
@@ -30,7 +30,7 @@ export function MobileMenu() {
         }
     };
 
-    const itemVariants = {
+    const itemVariants: Variants = {
         closed: { x: 50, opacity: 0 },
         open: { x: 0, opacity: 1 }
     };

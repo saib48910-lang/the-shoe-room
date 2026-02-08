@@ -12,11 +12,10 @@ export function Footer() {
                 </div>
 
                 <div className="text-center md:text-right space-y-2 text-sm text-foreground/80">
-                    <p>Bairagapettada road, beside Anantha law college,</p>
-                    <p>Raghavendra Nagar, Padmavathipuram,</p>
-                    <p>Tirupati, Andhra Pradesh 517501</p>
+                    <p>Balanagar, Sai nagar road, Tirupati</p>
+                    <p>Andhra Pradesh, Pincode 517501</p>
                     <p className="mt-4 text-[#D4AF37] font-medium text-lg">
-                        <a href="tel:+918466865874">+91 84668 65874</a>
+                        <a href="tel:+918866865874">+91 88668 65874</a>
                     </p>
                 </div>
             </div>

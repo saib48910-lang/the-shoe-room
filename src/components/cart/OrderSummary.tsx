@@ -40,7 +40,7 @@ export function OrderSummary({ subtotal, discount, shipping }: OrderSummaryProps
                 {isApplied && (
                     <div className="flex justify-between text-green-500">
                         <span>Discount (NEW10)</span>
-                        <span>-₹{2850.toLocaleString()}</span>
+                        <span>-₹{(2850).toLocaleString()}</span>
                     </div>
                 )}
                 <div className="flex justify-between text-white/60">
